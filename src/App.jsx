@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import Nav from './components/Nav.jsx';
 import Footer from './components/Footer.jsx';
 import Waitlist from './components/Waitlist.jsx';
+import CookieBanner from './components/CookieBanner.jsx';
+import { analyticsConsent } from './analytics.js';
 import Home from './pages/Home.jsx';
 import Legal from './pages/Legal.jsx';
 import Pay from './pages/Pay.jsx';
@@ -23,6 +25,7 @@ function currentRoute() {
 export default function App() {
   const [route, setRoute] = useState(currentRoute);
   const [waitlistOpen, setWaitlistOpen] = useState(false);
+  const [askConsent, setAskConsent] = useState(() => analyticsConsent() === null);
 
   useEffect(() => {
     const onPop = () => setRoute(currentRoute());
@@ -74,8 +77,9 @@ export default function App() {
           ? <Legal kind={route.slice(1)} />
           : <Home onWaitlist={openWaitlist} />}
       </main>
-      <Footer onWaitlist={openWaitlist} />
+      <Footer onWaitlist={openWaitlist} onCookieSettings={() => setAskConsent(true)} />
       {waitlistOpen && <Waitlist onClose={() => setWaitlistOpen(false)} />}
+      {askConsent && <CookieBanner onClose={() => setAskConsent(false)} />}
     </>
   );
 }

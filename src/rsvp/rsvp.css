@@ -1,6 +1,5 @@
 /* PixPesa web invitation pages (/rsvp/<token>, /events/<code>). Scoped
    under .rsvp-page so it can't affect the marketing site. */
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@400;600;700&family=Lora:wght@400;600&family=Cormorant+Garamond:wght@500;600&display=swap');
 
 .rsvp-page {
   --brand: #5A4FCF;

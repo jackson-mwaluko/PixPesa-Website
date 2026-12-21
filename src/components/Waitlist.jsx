@@ -6,7 +6,7 @@ import { BUSINESS_REGISTER } from '../links.js';
 
 // The personal app is invite-only for now; this collects people who want in.
 export default function Waitlist({ onClose }) {
-  const [form, setForm] = useState({ fullName: '', email: '', phone: '', userType: 'Individual User', location: '', newsletter: true });
+  const [form, setForm] = useState({ fullName: '', email: '', phone: '', userType: 'Individual User', location: '', newsletter: false });
   const [state, setState] = useState('idle'); // idle | sending | done
   const [error, setError] = useState('');
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
@@ -67,7 +67,7 @@ export default function Waitlist({ onClose }) {
                 Running a business? You don't need to wait: open a business account now <Icon name="arrow" size={16} />
               </a>
             )}
-            <label className="check"><input type="checkbox" checked={form.newsletter} onChange={set('newsletter')} /> Send me product updates</label>
+            <label className="check"><input type="checkbox" checked={form.newsletter} onChange={set('newsletter')} /> Send me product news and offers by email. Unsubscribe any time.</label>
             {error && <p className="form-error">{error}</p>}
             <button className="btn btn-primary btn-block" disabled={state === 'sending'}>{state === 'sending' ? 'Joining…' : 'Join the waitlist'}</button>
           </form>
