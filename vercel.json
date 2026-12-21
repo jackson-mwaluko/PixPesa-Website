@@ -1,6 +1,8 @@
 {
   "rewrites": [
-    { "source": "/((?!assets/|.well-known/).*)", "destination": "/index.html" }
+    { "source": "/rentals/:path+", "destination": "https://api.pixpesa.com/rentals/:path+" },
+    { "source": "/.well-known/apple-app-site-association", "destination": "https://api.pixpesa.com/.well-known/apple-app-site-association" },
+    { "source": "/((?!assets/|.well-known/|rentals/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
