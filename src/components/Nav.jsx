@@ -10,6 +10,7 @@ const LINKS = [
   ['Soundbox', '/#soundbox'],
   ['Developers', '/#developers'],
   ['Contact', '/#contact'],
+  ['Help', '/support'],
 ];
 
 export function Brand() {

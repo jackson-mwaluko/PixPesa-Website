@@ -284,6 +284,7 @@ export default function Home({ onWaitlist }) {
           <div className="section-head">
             <p className="eyebrow">FAQ</p>
             <h2>Questions, answered.</h2>
+            <a className="btn btn-primary btn-sm support-link" href="/support">Help &amp; support <Icon name="arrow" size={16} /></a>
           </div>
           <div className="faq">
             {FAQ.map(([q, a]) => (
@@ -316,7 +317,7 @@ export default function Home({ onWaitlist }) {
           <div>
             <p className="eyebrow">Contact</p>
             <h2>Talk to a person.</h2>
-            <p className="muted">Questions about accounts, Soundbox orders, the API or partnerships. We reply within one business day.</p>
+            <p className="muted">Ask about accounts, Soundbox orders, the API or partnerships. Start a conversation here and a team member can reply in this tab.</p>
             <div className="contact-ways">
               <a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Icon name="chat" /> <span><strong>WhatsApp</strong>+255 764 431 337</span></a>
               <a href={`mailto:${EMAIL}`}><Icon name="mail" /> <span><strong>Email</strong>{EMAIL}</span></a>

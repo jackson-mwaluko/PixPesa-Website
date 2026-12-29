@@ -38,6 +38,7 @@ export default function Footer({ onWaitlist, onCookieSettings }) {
           <a href="/#personal">PixPesa Personal</a>
           <button type="button" onClick={onWaitlist}>Get the app</button>
           <a href="/#faq">FAQ</a>
+          <a href="/support">Help &amp; support</a>
           <a href="/#contact">Contact</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>

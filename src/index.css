@@ -347,6 +347,30 @@ p { margin: 0; }
 .pay-foot span { display: inline-flex; align-items: center; gap: 6px; }
 .pay-foot a { color: var(--violet); font-weight: 700; }
 
+.support-link { margin-top: 24px; }
+.support-page .contact-form { margin-bottom: 18px; padding: 20px; }
+.support-page .contact-form .field-grid { grid-template-columns: minmax(0, 1fr); }
+.support-page .contact-form .field { grid-column: 1; }
+.visitor-thread { min-width: 0; overflow-wrap: anywhere; }
+.visitor-thread h3 { margin: 10px 0; }
+.visitor-log { max-height: 340px; overflow-y: auto; display: grid; gap: 12px; margin: 18px 0; }
+.visitor-log > div { padding: 12px 16px; max-width: 90%; font-size: 15px; border-radius: 18px 18px 18px 4px; background: var(--card); border: 1px solid var(--line); justify-self: start; }
+.visitor-log .from-visitor { justify-self: end; background: var(--violet); color: white; border-radius: 18px 18px 4px 18px; }
+.visitor-log p { white-space: pre-wrap; margin: 5px 0; color: inherit; }
+.visitor-log time, .visitor-log strong { font-size: 12px; }
+.visitor-thread .btn { margin-top: 12px; }
+.support-page h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.1; letter-spacing: -.045em; }
+.support-page .muted { margin-top: 14px; }
+.support-page .faq-wrap { margin-top: 42px; grid-template-columns: minmax(0, 1fr) minmax(310px, .6fr); align-items: start; }
+.support-page input { width: 100%; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px; }
+.support-page input:focus { outline: 2px solid var(--violet); }
+.support-page aside { background: var(--card); border: 1px solid var(--line); padding: clamp(16px, 3vw, 30px); border-radius: var(--radius); box-shadow: var(--shadow); }
+.support-page aside h2 { font-size: 25px; }
+.support-page aside p { font-size: 14px; }
+.support-page .contact-ways { margin-top: 20px; overflow-wrap: anywhere; }
+@media (max-width: 1150px) { .nav-links a { padding-inline: 6px; font-size: 14px; } }
+@media (max-width: 820px) { .support-page .faq-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
 /* Responsive */
 @media (max-width: 1020px) {
   .nav-links { display: none; }

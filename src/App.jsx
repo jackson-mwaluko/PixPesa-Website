@@ -5,6 +5,7 @@ import Waitlist from './components/Waitlist.jsx';
 import CookieBanner from './components/CookieBanner.jsx';
 import { analyticsConsent } from './analytics.js';
 import Home from './pages/Home.jsx';
+import Support from './pages/Support.jsx';
 import Legal from './pages/Legal.jsx';
 import Pay from './pages/Pay.jsx';
 import Verify from './pages/Verify.jsx';
@@ -41,7 +42,7 @@ export default function App() {
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin) return;
       const path = url.pathname.replace(/\/+$/, '') || '/';
-      if (!['/', '/privacy', '/terms'].includes(path)) return;
+      if (!['/', '/privacy', '/terms', '/support'].includes(path)) return;
       e.preventDefault();
       if (path === route && url.hash) {
         document.querySelector(url.hash)?.scrollIntoView({ behavior: 'smooth' });
@@ -73,7 +74,7 @@ export default function App() {
     <>
       <Nav route={route} />
       <main>
-        {route === '/privacy' || route === '/terms'
+        {route === '/support' ? <Support /> : route === '/privacy' || route === '/terms'
           ? <Legal kind={route.slice(1)} />
           : <Home onWaitlist={openWaitlist} />}
       </main>
